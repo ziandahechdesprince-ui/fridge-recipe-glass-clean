@@ -20,7 +20,6 @@ export type Recipe = {
   rating: number;
   kcal: string;
   tags: string[];
-  /** Ingredients coming from the fridge scan. */
   usesFromFridge: string[];
   ingredients: string[];
   missing: string[];
@@ -34,14 +33,8 @@ export type DetectedFood = {
   qty: string;
 };
 
-export const DETECTED_FOODS: DetectedFood[] = [
-  { id: "d1", emoji: "🥚", name: "Œufs", qty: "x4" },
-  { id: "d2", emoji: "🍅", name: "Tomates", qty: "x3" },
-  { id: "d3", emoji: "🥬", name: "Épinards", qty: "1 sachet" },
-  { id: "d4", emoji: "🧀", name: "Fromage", qty: "120 g" },
-  { id: "d5", emoji: "🥕", name: "Carottes", qty: "x3" },
-  { id: "d6", emoji: "🥑", name: "Avocat", qty: "x1" },
-];
+// Initialisé à vide pour une expérience vierge
+export const DETECTED_FOODS: DetectedFood[] = [];
 
 export type RescueFood = {
   emoji: string;
@@ -49,11 +42,8 @@ export type RescueFood = {
   days: number;
 };
 
-export const RESCUE_FOODS: RescueFood[] = [
-  { emoji: "🥬", name: "Épinards", days: 1 },
-  { emoji: "🍅", name: "Tomates", days: 2 },
-  { emoji: "🥑", name: "Avocat", days: 2 },
-];
+// Initialisé à vide pour une expérience vierge
+export const RESCUE_FOODS: RescueFood[] = [];
 
 export const QUICK_FILTERS = [
   { id: "rapide", emoji: "⚡", label: "15 min" },
@@ -270,8 +260,8 @@ export const RECIPES: Recipe[] = [
   },
 ];
 
-/** Recipes returned by a scan (mock AI output). */
-export const SCAN_RESULT_IDS = ["omelette-gratinee", "curry-legumes", "pates-cremeuses"];
+// Initialisé à vide pour ne pas afficher de recettes par défaut
+export const SCAN_RESULT_IDS: string[] = [];
 
 export function getRecipe(id: string) {
   return RECIPES.find((r) => r.id === id);
